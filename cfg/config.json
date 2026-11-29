@@ -100,7 +100,8 @@
                     "type":"building",
                     "scale":[1.0, 1.0, 1.0],
                     "position":[ 200.0, 100.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko2",
@@ -108,7 +109,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 80.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko3",
@@ -116,7 +118,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 100.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko4",
@@ -124,7 +127,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 120.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko5",
@@ -132,7 +136,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 140.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko6",
@@ -140,7 +145,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 160.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko7",
@@ -148,7 +154,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 180.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko8",
@@ -156,7 +163,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 200.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"haziko9",
@@ -164,7 +172,8 @@
                     "type":"building",
                     "scale":[10.5, 10.5, 10.5],
                     "position":[ 220.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
+                    "rotation":[0.0, 0.0, 0.0],
+                    "treshold_altitude":1.0
                 },
 
                 {
@@ -173,7 +182,8 @@
                     "type":"machine",
                     "scale":[1.0, 1.0, 1.0],
                     "position":[ 300.0, 1.0, 400.0],
-                    "rotation":[0.0, 90.0, 0.0]
+                    "rotation":[0.0, 90.0, 0.0],
+                    "treshold_altitude":1.0
                 },
                 {
                     "name":"engine2",
@@ -181,113 +191,10 @@
                     "type":"machine",
                     "scale":[0.5, 0.5, 0.5],
                     "position":[ 900.0, 50.0, 100.0],
-                    "rotation":[90.0, 180.0, 0.0]
+                    "rotation":[90.0, 180.0, 0.0],
+                    "treshold_altitude":1.0
                 }
 
-
-            ],
-            "cameras": [
-                {
-                    "name":"Cam1",
-                    "cameraname":"camera1"
-                },
-                {
-                    "name":"Cam2",
-                    "cameraname":"camera2"
-                }
-            ],
-            "lights" : [
-                {
-                    "name":"Light1",
-                    "lightname":"light1"
-                },
-                {
-                    "name":"Light2",
-                    "lightname":"light2"
-                }
-            ],
-            "terrain" : "terrain1"
-        },
-        {
-            "name":"scnene1",
-            "models": [
-                {
-                    "name":"engine1",
-                    "modelname":"engine",
-                    "scale":[1.0, 1.0, 1.0],
-                    "position":[ 300.0, 1.0, 400.0],
-                    "rotation":[0.0, 90.0, 0.0]
-                },
-                {
-                    "name":"engine2",
-                    "modelname":"engine",
-                    "scale":[0.5, 0.5, 0.5],
-                    "position":[ 900.0, 50.0, 100.0],
-                    "rotation":[90.0, 180.0, 0.0]
-                },
-                {
-                    "name":"tower2",
-                    "modelname":"eiffel",
-                    "scale":[1.5, 1.5, 0.5],
-                    "position":[ 400.0, 100.0, 300.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko2",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 80.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko3",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 100.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko4",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 120.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko5",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 140.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko6",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 160.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko7",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 180.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko8",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 200.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                },
-                {
-                    "name":"haziko9",
-                    "modelname":"haziko",
-                    "scale":[10.5, 10.5, 10.5],
-                    "position":[ 220.0, 111.0, 200.0],
-                    "rotation":[0.0, 0.0, 0.0]
-                }
 
             ],
             "cameras": [

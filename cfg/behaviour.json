@@ -1,78 +1,136 @@
 {
+  "parameters": {
+    "gravity": 9.8,
+    "tree_distance": 4
+  },
   "statuslist": [
-    { "id": 0, "name": "DEFAULT" },
-    { "id": 1, "name": "INITIAL" },
-    { "id": 2, "name": "STALL" },
-    { "id": 3, "name": "FALLING" },
-    { "id": 4, "name": "SQUEEZE" },
-    { "id": 5, "name": "SPRINGBACK" },
-    { "id": 6, "name": "RAISING" },
+    {
+      "id": 0,
+      "name": "STALL"
+    },
+    {
+      "id": 1,
+      "name": "DEFAULT"
+    },
+    {
+      "id": 2,
+      "name": "INIT"
+    },
+    {
+      "id": 3,
+      "name": "FALLING",
+      "variables": [
+        {
+          "name": "speed",
+          "type": "3dvect",
+          "value": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "SQUEEZE"
+    },
+    {
+      "id": 5,
+      "name": "SPRINGBACK"
+    },
+    {
+      "id": 6,
+      "name": "RAISING",
+      "variables": [
+        {
+          "name": "speed",
+          "type": "3dvect",
+          "value": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        }
+      ]
+    }
   ],
-
-  "initialstatuses": [      {      "type": "default",      "status": 2    },
-                            {      "type": "machine",      "status": 2    },
-                            {      "type": "vehicle",      "status": 2    },
-                            {      "type": "building",      "status": 1    }  ],
-
+  "initialstatuses": [
+    {
+      "type": "default",
+      "status": 2
+    },
+    {
+      "type": "machine",
+      "status": 2
+    },
+    {
+      "type": "vehicle",
+      "status": 2
+    },
+    {
+      "type": "building",
+      "status": 2
+    }
+  ],
   "transitions": [
     {
       "type": "building",
-      "from": 1,
-      "to": 2,
+      "from": 2,
+      "to": 0,
       "condition": {
-        "comparision" : "height_from_local_ground"
+        "comparision": "height_from_local_ground",
         "variable": "height",
         "operator": "==",
-        "value": true
-        "error_limit" = 1.0
-      }
-    },
-    {
-      "type": "building",
-      "from": 1,
-      "to": 3,
-      "condition": {
-        "comparision" : "height_from_local_ground"
-        "variable": "height",
-        "operator": ">",
-        "value": true
-      }
-    },
-    {
-      "type": "building",
-      "from": 1,
-      "to": 6,
-      "condition": {
-        "comparision" : "height_from_local_ground"
-        "variable": "height",
-        "operator": "<",
-        "value": true
+        "value": 0.0,
+        "error_limit": 1
       }
     },
     {
       "type": "building",
       "from": 3,
-      "to": 2,
+      "to": 0,
       "condition": {
-        "comparision" : "height_from_local_ground"
+        "comparision": "height_from_local_ground",
         "variable": "height",
-        "operator": "==",
-        "value": true
-        "error_limit" = 1.0
+        "operator": "<=",
+        "value": 0.0,
+        "error_limit": 1
       }
     },
     {
       "type": "building",
       "from": 6,
-      "to": 2,
+      "to": 0,
       "condition": {
-        "comparision" : "height_from_local_ground"
+        "comparision": "height_from_local_ground",
         "variable": "height",
-        "operator": "==",
-        "value": true
-        "error_limit" = 1.0
+        "operator": ">=",
+        "value": 0.0,
+        "error_limit": 1
       }
     },
+    {
+      "type": "building",
+      "from": 2,
+      "to": 3,
+      "condition": {
+        "comparision": "height_from_local_ground",
+        "variable": "height",
+        "operator": ">",
+        "value": 0.0
+      }
+    },
+    {
+      "type": "building",
+      "from": 2,
+      "to": 6,
+      "condition": {
+        "comparision": "height_from_local_ground",
+        "variable": "height",
+        "operator": "<",
+        "value": 0.0
+      }
+    }
   ]
 }
-
