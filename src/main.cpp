@@ -5,7 +5,8 @@
 
 int main() {
     const std::string filename = "/home/satch/Projects/Artillery/cfg/config.json";
-    ConfigLoader loader(filename);
+    const std::string statusfilename = "/home/satch/Projects/Artillery/cfg/behaviour.json";
+    ConfigLoader loader(filename,statusfilename);
     if (!loader.isLoaded()) {
         std::cerr << "A konfiguráció betöltése meghiúsult! " << filename  << std::endl;
         return 1;

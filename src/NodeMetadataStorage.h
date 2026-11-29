@@ -8,6 +8,7 @@
 #include <utility>
 
 #include "NodeAndMetadata.h"
+#include "NodeIdentifier.h"
 
 class NodeMetadataStorage
 {
@@ -69,6 +70,13 @@ public:
         const std::string& type) const;
 
     void clear();
+
+    std::vector<std::string> getTypes() const;
+
+    std::vector<std::string> getNames(const std::string& type) const;
+
+    NodeIdentifierList getIdentifiers() const;
+
 
 private:
     std::unordered_map<

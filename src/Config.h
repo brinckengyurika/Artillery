@@ -6,8 +6,10 @@
 #include <string>
 #include <filesystem>
 #include <array>
+#include "BehaviourConfig.h"
 #include <nlohmann/json.hpp>
 
+using json = nlohmann::json;
 using Vec3 = std::array<float, 3>;
 
 // --- 1. LIGHT CLASS ---
@@ -114,6 +116,7 @@ private:
     std::string m_name;
     std::string m_modelName;
     std::string m_type;
+    float m_treshold_altitude;
     Vec3 m_scale{1.0f, 1.0f, 1.0f};
     Vec3 m_position{0.0f, 0.0f, 0.0f};
     Vec3 m_rotation{0.0f, 0.0f, 0.0f};
@@ -127,6 +130,7 @@ public:
     const Vec3& getScale() const { return m_scale; }
     const Vec3& getPosition() const { return m_position; }
     const Vec3& getRotation() const { return m_rotation; }
+    const float& getTresholdAltitude() const { return m_treshold_altitude;}
 
     friend void from_json(const nlohmann::json& j, SceneModelInstance& item) {
         j.at("name").get_to(item.m_name);
@@ -136,6 +140,7 @@ public:
         j.at("scale").get_to(item.m_scale);
         j.at("position").get_to(item.m_position);
         j.at("rotation").get_to(item.m_rotation);
+        j.at("treshold_altitude").get_to(item.m_treshold_altitude);
     }
 };
 
@@ -235,10 +240,17 @@ private:
     std::vector<SceneConfig> m_scenes;
     WindowConfig m_window;
     std::map<std::string, std::vector<unsigned char>> m_binaryFiles;
+    BehaviourConfig& behaviour_config;
 
 public:
 
-    Config() = default;
+    explicit Config(BehaviourConfig& behaviour_conf)
+        : behaviour_config(behaviour_conf)
+    {
+    }
+    Config& operator=(const Config&) = delete;
+    Config& operator=(Config&&) = delete;
+
     const std::vector<LightConfig>& getLights() const { return m_lights; }
     const std::vector<CameraConfig>& getCameras() const { return m_cameras; }
     const std::vector<TerrainConfig>& getTerrains() const { return m_terrains; }
@@ -246,39 +258,63 @@ public:
     const std::vector<SceneConfig>& getScenes() const { return m_scenes; }
     const WindowConfig& getWindow() const { return m_window; }
 
-    const TerrainConfig* getTerrainConfigByName(const std::string& terrainname) const {
-        for (const auto& terrain : m_terrains)    {
-            if (terrain.getName() == terrainname)
-                return &terrain;
-            }
-        return nullptr;
-    }
 
-    const std::string* getModelFileName(const std::string& modelname) const {
-        for (const auto& model : m_models)    {
-            if (model.getName() == modelname)
-                return &model.getModelPath();
-            }
-        return nullptr;
-    }
+    bool loadFromFile(const std::string& filename) {
+        std::ifstream file(filename);
 
-
-
-    friend void from_json(const nlohmann::json& j, Config& item) {
-        j.at("lights").get_to(item.m_lights);
-        j.at("cameras").get_to(item.m_cameras);
-        j.at("terrains").get_to(item.m_terrains);
-        j.at("models").get_to(item.m_models);
-        j.at("scenes").get_to(item.m_scenes);
-        j.at("window").get_to(item.m_window);
-
-        std::vector<ModelAssetConfig>::iterator it;
-        for(it = item.m_models.begin(); it != item.m_models.end(); ++it )    {
-            std::cout << "Cacheba betoltendo object: " << it->getName() << std::endl;
-            std::cout << "Cacheba betoltendo object filenameja: " << it->getModelPath() << std::endl;
-            item.loadBinaryFile(it->getModelPath(), it->getName());
+        if (!file.is_open())
+        {
+            std::cerr << "Hiba: Nem sikerült megnyitni a "
+                      << filename << " fájlt!\n";
+            return false;
         }
+
+        try{
+            nlohmann::json j;
+            file >> j;
+
+            m_lights =
+                j.at("lights").get<std::vector<LightConfig>>();
+
+            m_cameras =
+                j.at("cameras").get<std::vector<CameraConfig>>();
+
+            m_terrains =
+                j.at("terrains").get<std::vector<TerrainConfig>>();
+
+            m_models =
+                j.at("models").get<std::vector<ModelAssetConfig>>();
+
+            m_scenes =
+                j.at("scenes").get<std::vector<SceneConfig>>();
+
+            m_window =
+                j.at("window").get<WindowConfig>();
+
+            for (const auto& model : m_models) {
+                std::cout
+                    << "Cacheba betoltendo object: "
+                    << model.getName() << '\n';
+
+                std::cout
+                    << "Cacheba betoltendo object filenameja: "
+                    << model.getModelPath() << '\n';
+
+                if (!loadBinaryFile(
+                        model.getModelPath(),
+                        model.getName())) {
+                        std::cerr << "Nem sikerult betolteni: " << model.getModelPath() << '\n';
+                        return false;
+                }
+            }
+            return true;
+        } catch (const std::exception& e) {
+            std::cerr << "Config betoltesi hiba: " << e.what() << '\n';
+            return false;
+        }
+        return true;
     }
+
 
     bool loadBinaryFile(const std::string& filename, const std::string& objectname){
         std::ifstream file(filename, std::ios::binary | std::ios::ate);
@@ -308,6 +344,32 @@ public:
 
         return true;
     }
+
+
+
+    const TerrainConfig* getTerrainConfigByName(const std::string& terrainname) const {
+        for (const auto& terrain : m_terrains)    {
+            if (terrain.getName() == terrainname)
+                return &terrain;
+            }
+        return nullptr;
+    }
+
+    const std::string* getModelFileName(const std::string& modelname) const {
+        for (const auto& model : m_models)    {
+            if (model.getName() == modelname)
+                return &model.getModelPath();
+            }
+        return nullptr;
+    }
+
+    const BehaviourConfig& getBehaviourConfig() const
+    {
+        std::cout << "getBehaviourConfig this: " << this << std::endl;
+        return behaviour_config;
+    }
+
+
     const std::vector<unsigned char>& getBinaryFile(const std::string& filename) const {
         return m_binaryFiles.at(filename);
     }

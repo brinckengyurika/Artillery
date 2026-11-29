@@ -4,30 +4,27 @@
 
 using json = nlohmann::json;
 
-ConfigLoader::ConfigLoader(const std::string& filename) {
-    std::cout << "Filename: " << filename << std::endl;
-    loadFromFile(filename);
-}
-
-void ConfigLoader::loadFromFile(const std::string& filename) {
-    std::ifstream file(filename);
-
-    if (!file.is_open()) {
-        std::cerr << "Hiba: Nem sikerült megnyitni a " << filename << " fájlt!" << std::endl;
-        m_isLoaded = false;
-        return;
+ConfigLoader::ConfigLoader(const std::string& configFilename, const std::string& behaviourFilename) :
+    behaviour_config(),
+    m_config(behaviour_config)    {
+    m_isLoaded = false;
+    if (!behaviour_config.loadFromFile(behaviourFilename))    {
+        throw std::runtime_error(
+            "Cannot load BehaviourConfig: " +
+            behaviourFilename
+        );
+    }
+    if (!m_config.loadFromFile(configFilename))    {
+        throw std::runtime_error(
+            "Cannot load Config: " +
+            configFilename
+        );
     }
 
-    try {
-        json j;
-        file >> j;
-        m_config = j.get<Config>();
-        m_isLoaded = true;
-    } catch (const json::exception& e) {
-        std::cerr << "JSON parsolási hiba: " << e.what() << std::endl;
-        m_isLoaded = false;
-    }
+    m_isLoaded = true;
+    std::cout << "--------------------------Loaded--------------------------------" << std::endl;
 }
+
 
 const Config& ConfigLoader::getConfig() const {
     return m_config;
@@ -36,3 +33,8 @@ const Config& ConfigLoader::getConfig() const {
 bool ConfigLoader::isLoaded() const {
     return m_isLoaded;
 }
+
+const BehaviourConfig& ConfigLoader::getStateConfig() const {
+    return behaviour_config;
+}
+

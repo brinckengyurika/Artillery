@@ -6,6 +6,7 @@
 #include <array>
 #include <nlohmann/json.hpp>
 #include "Config.h"
+#include "BehaviourConfig.h"
 
 // Konfigurációs adatstruktúrák
 
@@ -16,7 +17,7 @@
 class ConfigLoader {
 public:
     // A konstruktor megkapja a fájlnevet és automatikusan betölti
-    explicit ConfigLoader(const std::string& filename);
+    explicit ConfigLoader(const std::string& configFilename, const std::string& behaviourFilename);
 
     // Referenciát ad a belső Config objektumra
     const Config& getConfig() const;
@@ -24,11 +25,13 @@ public:
     // Ellenőrizhető, hogy sikeres volt-e a betöltés
     bool isLoaded() const;
 
+    const BehaviourConfig& getStateConfig() const;
+    bool loadBehaviourFromFile(const std::string& filename);
+
 private:
     Config m_config;
+    BehaviourConfig behaviour_config;
     bool m_isLoaded{false};
-
-    void loadFromFile(const std::string& filename);
 };
 
 #endif // CONFIG_LOADER_H

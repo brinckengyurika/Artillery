@@ -36,6 +36,7 @@ class Renderer {
 public:
     Renderer(const Config& config, ModelCache& mModelCache );
     ~Renderer();
+
     /*Refactoring
         bool initialize();
         bool renderFrame();
@@ -46,6 +47,10 @@ public:
     bool renderFrame();
     void shutdown();
 
+
+    const Scene& getScene() const {
+        return mScene;
+    }
     const Config& getConfig() const {
         return config;
     }
@@ -106,6 +111,7 @@ public:
     */
 private:
     const Config& config;
+    ModelCache& mModelCache;
     Ogre::HlmsPbs   *mHlmsPbs = nullptr;
     Ogre::HlmsUnlit *mHlmsUnlit = nullptr;
 
@@ -127,11 +133,11 @@ private:
     InputManager mInputManager;
 
 
-//    Ogre::Terra *mTerra = nullptr;
-    /*
-        bool createLight();
-        bool createTerrain();
-        bool createObjects();
-    */
+    Ogre::Terra *mTerra = nullptr;
+
+    bool createLight();
+    bool createTerrain();
+    bool createObjects();
+
 
 };

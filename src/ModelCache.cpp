@@ -1,4 +1,5 @@
-
+#include <iostream>
+#include <fstream>
 #include "ModelCache.h"
 
 Ogre::MeshPtr ModelCache::getMesh(
@@ -18,7 +19,6 @@ void ModelCache::storeMesh(
 {
     if (mesh.isNull())
         return;
-
     m_meshes[key] = mesh;
 }
 
@@ -38,5 +38,14 @@ void ModelCache::clear()
     m_meshes.clear();
 }
 
+void ModelCache::storage_store(
+    const std::string& type,
+    const std::string& name,
+    NodeAndMetadata data) {
+    storage.store(type, name, data);
+    if (data.getCurrentStatus() != 0) {
+        not_static_storage_store(type, name, data);
+    }
 
+}
 

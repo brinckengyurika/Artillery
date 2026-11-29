@@ -20,12 +20,19 @@
 
 namespace fs = std::filesystem;
 
-
+/*
 Scene::Scene( Renderer &renderer ) :
     mRenderer( renderer ),
     mMeshFactory( renderer ) {
 }
 
+*/
+Scene::Scene(Renderer& renderer, const Config& config, ModelCache& modelCache) :
+    mRenderer(renderer),
+    mconfig(config),
+    modelCache(modelCache),
+    mMeshFactory(renderer) {
+}
 bool Scene::initialize() {
     std::cout << "Create light" << std::endl;
     int sceneindex = 0;
@@ -184,14 +191,22 @@ bool Scene::createObjectsNew(int sceneindex) {
         //-------------------------------------------------------
         // Build GLTF
         //-------------------------------------------------------
+        std::cout << "======================================================================================" << std::endl;
+        std::cout << "Objectum type: " << mRenderer.getConfig().getScenes()[sceneindex].getModels()[i].getType() << std::endl;
+        std::cout << "======================================================================================" << std::endl;
+
+
         GltfMeshBuilder builder(mRenderer, modelCache);
         const std::string modelname = mRenderer.getConfig().getScenes()[sceneindex].getModels()[i].getModelName();
         const std::string *modelfilename = mRenderer.getConfig().getModelFileName(modelname);
+
         if(!builder.build(
                     model,
                     mRenderer.getSceneManager(),
                     parentNode,
                     mRenderer.getConfig().getScenes()[sceneindex].getModels()[i].getName(),
+                    mRenderer.getConfig().getScenes()[sceneindex].getModels()[i].getType(),
+                    mRenderer.getConfig().getBehaviourConfig(),
                     *modelfilename
                 )
         ) {
@@ -396,4 +411,21 @@ bool Scene::createTerra(int sceneindex) {
     mTerra->setDatablock( terraDatablock );
 
     return true;
+}
+
+Ogre::Real Scene::getTerrainHeight(
+    const Ogre::Vector3& worldPosition
+) const
+{
+    if (mTerra == nullptr)
+        return 0.0f;
+
+    Ogre::Vector3 position = worldPosition;
+
+    if (mTerra->getHeightAt(position))
+    {
+        return position.y;
+    }
+
+    return 0.0f;
 }

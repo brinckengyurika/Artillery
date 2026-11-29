@@ -5,6 +5,7 @@
 #include <OgreSceneNode.h>
 #include <filesystem>
 #include "ModelCache.h"
+#include "BehaviourConfig.h"
 
 class Renderer;
 
@@ -31,6 +32,8 @@ public:
         Ogre::SceneManager *sceneManager,
         Ogre::SceneNode *parentNode,
         const std::string &meshName,
+        const std::string &meshType,
+        const BehaviourConfig& behaviourconfig,
         const std::string & assetKey
     );
 

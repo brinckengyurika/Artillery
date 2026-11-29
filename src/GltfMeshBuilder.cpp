@@ -49,7 +49,10 @@ GltfMeshBuilder::GltfMeshBuilder(
     ModelCache& modelCache)
     : mRenderer(renderer),
       mModelCache(modelCache) {
+      std::cout << "GltfMeshBuilder ModelCache: "
+          << &mModelCache << std::endl;
 }
+
 
 std::string GltfMeshBuilder::saveGltfImageAsPng(
     const tinygltf::Image& image,
@@ -235,33 +238,22 @@ GltfMeshBuilder::build (const tinygltf::Model & model,
                         Ogre::SceneManager *sceneManager,
                         Ogre::SceneNode *parentNode,
                         const std::string & meshName,
+                        const std::string & meshType,
+                        const BehaviourConfig& behaviourconfig,
                         const std::string & assetKey) {
 
     if (!sceneManager || !parentNode)
         return false;
 
     if (model.meshes.empty ()) {
-
-        std::cerr
-                << "GLTF contains no meshes."
-                << std::endl;
-
+        std::cerr << "GLTF contains no meshes." << std::endl;
         return false;
     }
 
     if (model.nodes.empty ()) {
-
-        std::cerr
-                << "GLTF contains no nodes."
-                << std::endl;
-
+        std::cerr << "GLTF contains no nodes." << std::endl;
         return false;
     }
-
-    std::cout << "-----------------------------------------------------build debug-------------------- " << assetKey << std::endl;
-    std::cout << "Meshname: " << meshName << std::endl;
-    std::cout << "Assetkey: " << assetKey << std::endl;
-    std::cout << "-----------------------------------------------------build debug end --------------- " << assetKey << std::endl;
 
     //---------------------------------------------------------
     // Root node for the imported model
@@ -277,38 +269,26 @@ GltfMeshBuilder::build (const tinygltf::Model & model,
     //---------------------------------------------------------
 
     int sceneIndex = model.defaultScene;
-
-    if (sceneIndex < 0 ||
+    if (    sceneIndex < 0 ||
             sceneIndex >=
             static_cast < int >(model.scenes.size ())) {
-
         sceneIndex = 0;
     }
 
     if (model.scenes.empty ()) {
-
-        std::cerr
-                << "GLTF contains no scenes."
-                << std::endl;
-
+        std::cerr << "GLTF contains no scenes." << std::endl;
         return false;
     }
 
-    const tinygltf::Scene & scene =
-        model.scenes[sceneIndex];
+    const tinygltf::Scene & scene = model.scenes[sceneIndex];
 
     //---------------------------------------------------------
     // Build all root nodes
     //---------------------------------------------------------
-
-
     for (int nodeIndex : scene.nodes) {
-
         const tinygltf::Node & n =
             model.nodes[nodeIndex];
     }
-
-
 
     for (int nodeIndex : scene.nodes) {
         Ogre::SceneNode * buildednode = buildNode ( model,
@@ -324,10 +304,15 @@ GltfMeshBuilder::build (const tinygltf::Model & model,
         std::cout << "assetKey:\t\t"<< assetKey << std::endl;
         std::cout << "ID:\t\t"<< buildednode->getId() << std::endl;
         std::cout << "Name:\t\t"<< buildednode->getName() << std::endl;
-        NodeAndMetadata nodeandmeta("building", buildednode->getName(), buildednode, 0);
+        std::cout << "Mesh type: " << meshType << std::endl;
+        std::cout << "-----------------------------------------------------Initialstatus start-------------------- " << std::endl;
+//        int initstatus = behaviourconfig.getInitialStatus(meshType);
+        int initstatus = 1;
+        std::cout << "Initial Status: " << initstatus << std::endl;
+        std::cout << "-----------------------------------------------------Initialstatus end-------------------- " << std::endl;
+        NodeAndMetadata nodeandmeta(meshType, buildednode->getName(), buildednode, initstatus);
         nodeandmeta.node = buildednode;
-        nodeandmeta.statuses[0]=1;
-        mModelCache.storage_store("building", buildednode->getName(), nodeandmeta);
+        mModelCache.storage_store(meshType, buildednode->getName(), nodeandmeta);
         std::cout << "----------------------------------------------------------------------------------------- " << std::endl;
     }
 
@@ -1198,6 +1183,8 @@ GltfMeshBuilder::buildMesh (
                 cacheKey,
                 Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME
             );
+
+
 
             mModelCache.storeMesh(cacheKey, meshResource);
             sceneManager->destroyManualObject(manual);

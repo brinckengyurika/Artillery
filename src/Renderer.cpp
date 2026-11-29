@@ -19,14 +19,17 @@
 
 Renderer::Renderer(const Config& config, ModelCache& modelCache ) :
     config(config),
+    mModelCache(modelCache),
     mRoot( nullptr ),
     mWindow( nullptr ),
     mSceneManager( nullptr ),
     mCamera( nullptr ),
     mResources( *this, modelCache ),
-    mScene( *this ),
+    mScene( *this, config, modelCache ),
     mGltfLoader(*this),
     mMeshBuilder( *this, modelCache ){
+    std::cout << "Renderer ModelCache: "
+          << &mModelCache << std::endl;
 }
 
 Renderer::~Renderer() {
@@ -40,8 +43,6 @@ bool Renderer::initialize() {
         "",
         "Ogre.log"
     );
-
-
 
     const std::filesystem::path gltfTextureDir =
         std::filesystem::absolute("gltf_texture_cache");
@@ -219,33 +220,7 @@ bool Renderer::initialize() {
     // ...
 }
 
-/*Refacotring
-bool Renderer::renderFrame() {
 
-    Ogre::WindowEventUtilities::messagePump();
-
-    mInputManager.update();
-
-
-    if( mInputManager.shouldQuit() )
-        return false;
-
-    if( mWindow->isClosed() )
-        return false;
-
-
-    mCameraController.update(
-        mInputManager,
-        0.016f );
-
-
-
-    mTerra->update(
-        Ogre::Vector3(0.0f, -1.0f, 0.0f)
-    );
-    return mRoot->renderOneFrame();
-}
-*/
 bool Renderer::renderFrame() {
     float timestep = 0.016f;
     Ogre::WindowEventUtilities::messagePump();

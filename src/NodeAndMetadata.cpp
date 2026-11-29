@@ -7,6 +7,16 @@ NodeAndMetadata::NodeAndMetadata(const std::string& type, const std::string& nam
         for (int i =0 ; i < STATUSLIST ; ++i) {
             statuses[i]=0;
         }
+
+        speed = Ogre::Vector3::ZERO;
+        tensor = Ogre::Vector3::ZERO;
+        rotationspeed = Ogre::Vector3::ZERO;
+        altitude = 0.0f;
+        weight = 0.0f;
+        scrapping = 0.0f;
+        reflexibility = 0.0f;
+        softness = 0.0f;
+        treshold_altitude = 1.0f;
 }
 
 NodeAndMetadata::~NodeAndMetadata(){
@@ -15,7 +25,7 @@ NodeAndMetadata::~NodeAndMetadata(){
 
 
 
-void NodeAndMetadata::Setcurrentstatus(unsigned int val) {
+void NodeAndMetadata::setCurrentStatus(unsigned int val) {
     if (statuses[0] != val) {
         for (int i =0 ; i < STATUSLIST-1 ; ++i) {
                 statuses[i+1]=statuses[i];
@@ -24,7 +34,7 @@ void NodeAndMetadata::Setcurrentstatus(unsigned int val) {
     }
 }
 
-unsigned int NodeAndMetadata::Stepbackstatus() {
+unsigned int NodeAndMetadata::stepBackStatus() {
     for (int i =1 ; i < STATUSLIST-1 ; ++i) {
                 statuses[i-1]=statuses[i];
     }

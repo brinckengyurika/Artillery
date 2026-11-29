@@ -11,8 +11,7 @@ void NodeMetadataStorage::store(
 
     if (it != storage.nameIndex.end())
     {
-        storage.objects[it->second].data =
-            std::move(data);
+        storage.objects[it->second].data = std::move(data);
         return;
     }
 
@@ -77,8 +76,7 @@ NodeMetadataStorage::getType(
     return &it->second;
 }
 
-const NodeMetadataStorage::TypeStorage*
-NodeMetadataStorage::getType(
+const NodeMetadataStorage::TypeStorage* NodeMetadataStorage::getType(
     const std::string& type) const
 {
     auto it = m_types.find(type);
@@ -151,4 +149,58 @@ std::size_t NodeMetadataStorage::size(
 void NodeMetadataStorage::clear()
 {
     m_types.clear();
+}
+
+
+std::vector<std::string> NodeMetadataStorage::getTypes() const
+{
+    std::vector<std::string> types;
+
+    types.reserve(m_types.size());
+
+    for (const auto& [type, storage] : m_types)
+    {
+        types.push_back(type);
+    }
+
+    return types;
+}
+
+NodeIdentifierList NodeMetadataStorage::getIdentifiers() const
+{
+    NodeIdentifierList result;
+
+    for (const auto& [type, storage] : m_types)
+    {
+        for (const auto& entry : storage.objects)
+        {
+            result.emplace_back(type, entry.name);
+        }
+    }
+
+    return result;
+}
+
+std::vector<std::string> NodeMetadataStorage::getNames(
+    const std::string& type) const
+{
+    std::vector<std::string> names;
+
+    auto it = m_types.find(type);
+
+    if (it == m_types.end())
+    {
+        return names;
+    }
+
+    const TypeStorage& storage = it->second;
+
+    names.reserve(storage.objects.size());
+
+    for (const Entry& entry : storage.objects)
+    {
+        names.push_back(entry.name);
+    }
+
+    return names;
 }

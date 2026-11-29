@@ -10,6 +10,7 @@
 #include "NodeMetadataStorage.h"
 #include "NodeAndMetadata.h"
 #include "FiniteStateEngine.h"
+#include <iostream>
 
 class ModelCache
 {
@@ -22,7 +23,14 @@ public:
           storage(),
           not_static_storage(),
           m_fsm(not_static_storage) {
+          std::cout << "void ModelCache::ModelCache() ModelCache.not_static_storage address: "<< this << "." <<&not_static_storage << std::endl;
     }
+
+    ModelCache(const ModelCache&) = delete;
+    ModelCache& operator=(const ModelCache&) = delete;
+
+    ModelCache(ModelCache&&) = delete;
+    ModelCache& operator=(ModelCache&&) = delete;
 
     struct Entry
     {
@@ -50,7 +58,7 @@ public:
     // Gyors iterálás
     const std::vector<Entry>& getNodes(const std::string& type);
 
-    void storage_store(                 const std::string& type, const std::string& name, NodeAndMetadata data) {return storage.store(type, name, data);};
+    void storage_store(                 const std::string& type, const std::string& name, NodeAndMetadata data);
     NodeAndMetadata* storage_get(       const std::string& type, const std::string& name) { return storage.get(type, name);};
     const NodeAndMetadata* storage_get( const std::string& type, const std::string& name) const {return storage.get(type, name);};
     NodeMetadataStorage::TypeStorage* storage_getType(       const std::string& type) {return storage.getType(type);};
@@ -61,7 +69,11 @@ public:
     void storage_clear()                                               { return storage.clear();};
 
 
-    void not_static_storage_store(                 const std::string& type, const std::string& name, NodeAndMetadata data) {return not_static_storage.store(type, name, data);};
+    void not_static_storage_store( const std::string& type, const std::string& name, NodeAndMetadata data) {
+//        std::cout << "not_static_storage_store ModelCache: "          << this << std::endl;
+//        std::cout << "void ModelCache::not_static_storage_store(const std::string& type, const std::string& name, NodeAndMetadata data) ModelCache.not_static_storage address: "<< this << "." <<&not_static_storage << std::endl;
+        return not_static_storage.store(type, name, data);
+    };
     NodeAndMetadata* not_static_storage_get(       const std::string& type, const std::string& name) { return not_static_storage.get(type, name);};
     const NodeAndMetadata* not_static_storage_get( const std::string& type, const std::string& name) const {return not_static_storage.get(type, name);};
     NodeMetadataStorage::TypeStorage* not_static_storage_getType(       const std::string& type) {return not_static_storage.getType(type);};
@@ -71,6 +83,11 @@ public:
     std::size_t not_static_storage_size(           const std::string& type) const {return not_static_storage.size(type);};
     void not_static_storage_clear()                                               { return not_static_storage.clear();};
 
+
+    NodeMetadataStorage * getNonStaticStorage() {
+//        std::cout << "const NodeMetadataStorage & ModelCache::getNonStaticStorage() ModelCache.not_static_storage address: "<< this << "." <<&not_static_storage << std::endl;
+        return &not_static_storage;
+    };
 
 private:
     std::unordered_map<std::string, Ogre::MeshPtr> m_meshes;
